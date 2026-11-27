@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Học ngữ pháp</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Ngữ pháp tiếng Anh cho người Việt: 88 chủ điểm, lý thuyết đầy đủ, 19.150 câu bài tập có giải thích chi tiết.">
+<meta name="description" content="Ngữ pháp tiếng Anh cho người Việt: 88 chủ điểm, lý thuyết đầy đủ, 19.330 câu bài tập có giải thích chi tiết.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lexend:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
@@ -412,6 +412,45 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
   .tbl.wide td:empty { display: none; }
 }
 
+/* ---------- Bản demo (không cần đăng nhập, không lưu tiến độ) ---------- */
+.demo-bar { background: var(--warn-soft); color: var(--warn); border-bottom: 1px solid color-mix(in srgb, var(--warn) 24%, transparent); font-size: .9rem; }
+.demo-bar[hidden] { display: none; }
+.demo-bar-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding-block: 8px; }
+.demo-bar-txt { display: flex; align-items: center; gap: 8px; min-width: 0; line-height: 1.4; }
+.demo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none; }
+.demo-bar-cta { font: inherit; font-weight: 600; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.demo-bar-cta:hover { opacity: .8; }
+body.focus .demo-bar { display: none; }
+.demo-pill { font-size: .78rem; font-weight: 600; background: var(--warn-soft); color: var(--warn); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+@media (max-width: 420px) { .demo-pill { display: none; } }
+
+.auth-or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .88rem; margin-block: 4px 0; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.auth-demo { width: 100%; }
+.auth-demo-hint { font-size: .88rem; margin-top: -4px; }
+
+.demo-pick { background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 10px; margin-top: 4px; }
+.demo-pick-lab { font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.demo-pick-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-pick-links .btn { min-height: 38px; padding: 7px 12px; font-size: .9rem; }
+.demo-pick .muted { font-size: .86rem; }
+
+.card.demo-open { border-left: 3px solid var(--accent); background: var(--sheet); }
+.pill.demo-tag { background: var(--accent-soft); color: var(--accent); font-size: .74rem; padding: 2px 8px; }
+.card.demo-locked { pointer-events: none; user-select: none; cursor: default; background: color-mix(in srgb, var(--paper) 65%, var(--sheet)); }
+.card.demo-locked:hover { background: color-mix(in srgb, var(--paper) 65%, var(--sheet)); }
+.card.demo-locked .c-main { opacity: .44; filter: blur(.55px); }
+.card.demo-locked .c-side { opacity: .58; }
+.c-lock { font-size: .8rem; color: var(--muted); }
+
+.demo-ref-locked { color: var(--muted); opacity: .65; pointer-events: none; cursor: default; }
+.rel-locked { border: 1px dashed var(--line); background: var(--soft); color: var(--muted); border-radius: 999px; padding: 4px 12px; font-size: .88rem; opacity: .58; pointer-events: none; cursor: default; }
+
+.demo-note { margin-top: 16px; }
+.part.demo-locked { opacity: .46; pointer-events: none; user-select: none; }
+.demo-gate-box { margin-bottom: 36px; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.demo-gate-box p { font-size: .96rem; }
+
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -427,6 +466,7 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
     </nav>
   </div>
 </header>
+<div class="demo-bar" id="demo-bar" hidden></div>
 <main id="main" tabindex="-1"><div class="wrap"><p class="loading">Đang tải nội dung...</p></div></main>
 <footer class="foot">
   <div class="wrap foot-in">
@@ -449,7 +489,8 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
   const GCOL = { blue: 'var(--g-blue)', green: 'var(--g-green)', orange: 'var(--g-orange)', purple: 'var(--g-purple)', teal: 'var(--g-teal)', rose: 'var(--g-rose)' };
   const main = document.getElementById('main');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/~~(.+?)~~/g, '<del>$1</del>').replace(/\[\[([a-z0-9-]+)\|(.+?)\]\]/g, '<a href="#t-$1">$2</a>').replace(/\n/g, '<br>');
+  const isDemoId = (id) => !!(IDX && Array.isArray(IDX.demo) && IDX.demo.includes(id));
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/~~(.+?)~~/g, '<del>$1</del>').replace(/\[\[([a-z0-9-]+)\|(.+?)\]\]/g, (_, id, txt) => (DEMO && !isDemoId(id) ? `<span class="demo-ref-locked" title="Đăng nhập để mở chủ điểm này">🔒 ${txt}</span>` : `<a href="#t-${id}">${txt}</a>`)).replace(/\n/g, '<br>');
   // Bảng: trên điện thoại, bảng từ 3 cột trở lên hiển thị thành thẻ xếp dọc (mỗi ô kèm nhãn cột).
   const plain = (s) => String(s || '').replace(/\*\*|`|~~/g, '').replace(/\[\[[a-z0-9-]+\|(.+?)\]\]/g, '$1');
   const table = (h, rows, cls, rowHead) => {
@@ -462,10 +503,12 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
   const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 
   // ---------- Lưu tiến độ trong trình duyệt ----------
+  let DEMO = false;
   let P = { r: {}, last: null };
   try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v === 'object') P = { r: v.r || {}, last: v.last || null }; } catch (e) { /* trình duyệt chặn lưu trữ */ }
   let syncT = null; let DIRTY = {};
   const save = (changed) => {
+    if (DEMO) return;
     try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* bỏ qua */ }
     if (changed) Object.assign(DIRTY, changed);
     if (CFG.secure && canEx() && Object.keys(DIRTY).length) { clearTimeout(syncT); syncT = setTimeout(pushProgress, 4000); }
@@ -506,11 +549,39 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
   }
   function drawAcct() {
     const el = document.getElementById('acct'); if (!el) return;
+    if (DEMO) {
+      el.innerHTML = '<span class="demo-pill" title="Chế độ xem thử, không lưu dữ liệu">Bản demo</span><button type="button" class="linkbtn acct-in" id="btn-acct-login">Đăng nhập</button>';
+      document.getElementById('btn-acct-login').addEventListener('click', exitDemoToSignIn);
+      return;
+    }
     if (!CFG.secure) { el.innerHTML = ''; return; }
     if (!AUTH) { el.innerHTML = '<a href="#home" class="acct-in">Đăng nhập</a>'; return; }
     const u = AUTH.user;
     el.innerHTML = `${atLeast('editor') ? '<a href="#admin" data-nav="admin">Quản trị</a>' : ''}<span class="acct-who" title="${esc(u.email)}">${esc(u.email.split('@')[0])} · ${esc(u.role_label.split(' (')[0])}</span><button class="linkbtn" id="btn-out">Đăng xuất</button>`;
     document.getElementById('btn-out').addEventListener('click', () => signOut(false));
+  }
+  function drawDemoBar() {
+    const el = document.getElementById('demo-bar'); if (!el) return;
+    if (!DEMO) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = `<div class="wrap demo-bar-in">
+      <span class="demo-bar-txt"><span class="demo-dot" aria-hidden="true"></span><b>Bản demo</b> · Xem thử 3 chủ điểm mẫu, mọi thao tác không lưu tiến độ hay thay đổi ứng dụng.</span>
+      <button type="button" class="demo-bar-cta" id="btn-demo-login">Đăng nhập / Xin quyền →</button>
+    </div>`;
+    document.getElementById('btn-demo-login').addEventListener('click', exitDemoToSignIn);
+  }
+  function enterDemo() {
+    DEMO = true; P = { r: {}, last: null }; RUN = null; DIRTY = {};
+    for (const k in CACHE) delete CACHE[k];
+    drawAcct(); drawDemoBar();
+    if (location.hash === '#home') route(); else location.hash = 'home';
+  }
+  function exitDemoToSignIn() {
+    DEMO = false; P = { r: {}, last: null }; RUN = null; DIRTY = {};
+    for (const k in CACHE) delete CACHE[k];
+    history.replaceState(null, '', location.pathname + '#signin');
+    drawAcct(); drawDemoBar();
+    route();
   }
 
   // Giải mã nội dung (AES-GCM, khoá do máy chủ cấp sau khi đăng nhập).
@@ -543,7 +614,11 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
   }
   async function getTopic(id) {
     if (!CACHE[id]) {
-      if (CFG.secure) {
+      if (DEMO) {
+        if (!isDemoId(id)) { const e = new Error('demo_locked'); e.code = 'demo_locked'; throw e; }
+        const r = await fetch('data/demo/' + encodeURIComponent(id) + '.json'); if (!r.ok) throw new Error('topic');
+        CACHE[id] = await r.json();
+      } else if (CFG.secure) {
         const r = await fetch('data/t/' + encodeURIComponent(id) + '.th'); if (!r.ok) throw new Error('topic');
         const T = await decryptJSON(await r.text(), 'theory');
         if (canEx()) { const r2 = await fetch('data/t/' + encodeURIComponent(id) + '.ex'); if (!r2.ok) throw new Error('topic'); T.parts = (await decryptJSON(await r2.text(), 'exercise')).parts; }
@@ -564,10 +639,12 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
     const h = decodeURIComponent(location.hash.slice(1));
     navOn(h); document.body.classList.remove('focus');
     try {
-      if (CFG.secure && /^login-[a-f0-9]+$/.test(h)) return vLoginLink(h.slice(6));
-      if (CFG.secure && !AUTH && !DOCS[h]) return vSignIn();
-      if (h === 'admin') return atLeast('editor') ? vAdmin() : vHome();
-      if (!h || h === 'home') await vHome();
+      if (CFG.secure && /^login-[a-f0-9]+$/.test(h)) { DEMO = false; drawDemoBar(); return vLoginLink(h.slice(6)); }
+      if (h === 'signin' && !AUTH) { DEMO = false; drawAcct(); drawDemoBar(); return vSignIn(); }
+      if (CFG.secure && !AUTH && !DEMO && !DOCS[h]) return vSignIn();
+      if (DEMO && !IDX) await getIndex();
+      if (h === 'admin') return (!DEMO && atLeast('editor')) ? vAdmin() : vHome();
+      if (!h || h === 'home' || h === 'signin') await vHome();
       else if (DOCS[h]) vDoc(h);
       else {
         const m = h.match(/^([txf])-([a-z0-9-]+)$/);
@@ -583,13 +660,27 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
     const I = await getIndex();
     const nTopics = I.groups.reduce((s, g) => s + g.topics.length, 0);
     const nFocus = I.groups.reduce((s, g) => s + g.topics.reduce((a, t) => a + t.nf, 0), 0);
-    let done = 0; for (const k in P.r) if (P.r[k] !== undefined) done++;
-    const cont = P.last ? `<a class="continue" href="#x-${esc(P.last.id)}"><span class="c-lab">Học tiếp</span><span class="c-title">${esc(P.last.title)}</span><span class="c-go" aria-hidden="true">→</span></a>` : '';
+    let done = 0; if (!DEMO) for (const k in P.r) if (P.r[k] !== undefined) done++;
+    const cont = !DEMO && P.last ? `<a class="continue" href="#x-${esc(P.last.id)}"><span class="c-lab">Học tiếp</span><span class="c-title">${esc(P.last.title)}</span><span class="c-go" aria-hidden="true">→</span></a>` : '';
+    const demoCards = [];
+    if (DEMO && Array.isArray(I.demo)) {
+      for (const gid of I.demo) {
+        for (const g of I.groups) {
+          const found = g.topics.find((x) => x.id === gid);
+          if (found) { demoCards.push(found); break; }
+        }
+      }
+    }
+    const demoPick = DEMO && demoCards.length ? `<div class="demo-pick">
+      <span class="demo-pick-lab">3 chủ điểm mở dùng thử trong bản demo</span>
+      <div class="demo-pick-links">${demoCards.map((t) => `<a class="btn quiet" href="#t-${esc(t.id)}">${esc(t.title)}</a>`).join('')}</div>
+      <p class="muted">Các chủ điểm còn lại được làm mờ để bạn xem trước cấu trúc lộ trình ${num(nTopics)} chủ điểm và ${num(I.total)} câu.</p>
+    </div>` : '';
     main.innerHTML = `<div class="wrap home">
       <section class="hero">
         <h1>Ngữ pháp tiếng Anh, từng chủ điểm một</h1>
-        <p class="lead">${num(nTopics)} chủ điểm · ${num(I.total)} câu có lời giải · ${num(nFocus)} câu trọng tâm${done ? ` · bạn đã làm ${num(done)} câu` : ''}</p>
-        ${cont}
+        <p class="lead">${num(nTopics)} chủ điểm · ${num(I.total)} câu có lời giải · ${num(nFocus)} câu trọng tâm${DEMO ? ' · đang xem Bản demo (không lưu tiến độ)' : done ? ` · bạn đã làm ${num(done)} câu` : ''}</p>
+        ${cont}${demoPick}
       </section>
       <div class="tools">
         <label class="sr" for="q-search">Tìm chủ điểm</label>
@@ -610,6 +701,19 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
         return `<section class="group" style="--c:${GCOL[g.color] || 'var(--accent)'}">
           <div class="group-head"><h2><span class="dot" aria-hidden="true"></span>${esc(g.title)}</h2></div>
           <div class="cards">${ts.map((t) => {
+            if (DEMO) {
+              if (isDemoId(t.id)) {
+                const dn = I.demoCounts && I.demoCounts[t.id];
+                return `<a class="card demo-open" href="#t-${esc(t.id)}">
+                  <span class="c-main"><span class="c-t">${esc(t.title)}</span><span class="en">${esc(t.en)}</span></span>
+                  <span class="c-side"><span class="pill demo-tag">Dùng thử</span><span class="lvl">${esc(t.level)}</span><span class="c-p">${!t.n ? 'Tra cứu' : `${num(dn || 0)}/${num(t.n)} câu`}</span></span>
+                </a>`;
+              }
+              return `<div class="card demo-locked" aria-disabled="true" title="Đăng nhập để mở khoá chủ điểm này">
+                <span class="c-main"><span class="c-t">${esc(t.title)}</span><span class="en">${esc(t.en)}</span></span>
+                <span class="c-side"><span class="lvl">${esc(t.level)}</span><span class="c-lock">🔒 ${!t.n ? 'Tra cứu' : `${num(t.n)} câu`}</span></span>
+              </div>`;
+            }
             const s = statsFor(t.id); const p = pct(s.a, t.n);
             return `<a class="card${p >= 100 ? ' full' : ''}" href="#t-${esc(t.id)}">
               <span class="c-main"><span class="c-t">${esc(t.title)}</span><span class="en">${esc(t.en)}</span></span>
@@ -640,8 +744,26 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
 
   async function vTopic(id, tab) {
     const I = await getIndex();
+    if (DEMO && !isDemoId(id)) {
+      let meta = null;
+      for (const g of I.groups) {
+        const found = g.topics.find((t) => t.id === id);
+        if (found) { meta = { ...found, gTitle: g.title }; break; }
+      }
+      main.innerHTML = `<div class="wrap doc">
+        <nav class="crumb" aria-label="Vị trí"><a href="#home">← Lộ trình bản demo</a>${meta ? `<span class="crumb-g">${esc(meta.gTitle)}</span>` : ''}</nav>
+        <h1>${meta ? esc(meta.title) : 'Chủ điểm thuộc bản đầy đủ'}</h1>
+        <p>Trong <b>Bản demo</b>, chỉ có 3 chủ điểm mẫu được mở để bạn xem thử. 85 chủ điểm còn lại được mã hoá và chỉ mở cho tài khoản đã được duyệt.</p>
+        <div class="row">
+          <a class="btn" href="#home">← Về lộ trình bản demo</a>
+          <button type="button" class="btn ghost" id="btn-locked-login">Đăng nhập / Xin quyền</button>
+        </div>
+      </div>`;
+      document.getElementById('btn-locked-login').addEventListener('click', exitDemoToSignIn);
+      return;
+    }
     const T = await getTopic(id);
-    P.last = { id, title: T.title }; save();
+    if (!DEMO) { P.last = { id, title: T.title }; save(); }
     if (RUN && (RUN.id !== id || RUN.mode !== tab)) RUN = null;
     if (T.locked) RUN = null;
     const nAll = T.parts.reduce((s, p) => s + countQ(p.items), 0);
@@ -676,7 +798,9 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
       case 'tip': return `<div class="note-box tip"><span class="lab">Mẹo</span><p>${md(b.x)}</p></div>`;
       case 'warn': return `<div class="note-box warn"><span class="lab">Lưu ý</span><p>${md(b.x)}</p></div>`;
       case 'h': return `<h3>${md(b.x)}</h3>`;
-      case 'see': return `<p class="see">Xem thêm: <a href="#t-${esc(b.id)}">${md(b.x)}</a></p>`;
+      case 'see': return (DEMO && !isDemoId(b.id))
+        ? `<p class="see demo-see-locked">Xem thêm: <span class="demo-ref-locked" title="Đăng nhập để mở chủ điểm này">🔒 ${md(b.x)}</span></p>`
+        : `<p class="see">Xem thêm: <a href="#t-${esc(b.id)}">${md(b.x)}</a></p>`;
       case 'cmp': return table(b.h, b.r, ' cmp', true);
       case 'mis': return table(['Sai', 'Đúng', 'Vì sao'], b.a.map((r) => [r[0], r[1], r[2] || '']), ' mis', false);
       default: return '';
@@ -686,8 +810,8 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
     pane.innerHTML = `<div class="layout">
       <article class="prose">
         ${T.sections.map((s, i) => `<section class="sec" id="sec-${i}"><h2>${md(s.title)}</h2>${s.blocks.map(block).join('')}</section>`).join('')}
-        ${T.related && T.related.length ? `<section class="sec"><h2>Chủ điểm liên quan</h2><div class="related">${T.related.map((r) => `<a href="#t-${esc(r.id)}">${esc(r.title)}</a>`).join('')}</div></section>` : ''}
-        <p><a class="btn" href="#x-${id}">Làm bài tập chủ điểm này</a></p>
+        ${T.related && T.related.length ? `<section class="sec"><h2>Chủ điểm liên quan</h2><div class="related">${T.related.map((r) => (DEMO && !isDemoId(r.id) ? `<span class="rel-locked" aria-disabled="true" title="Đăng nhập để mở chủ điểm này">🔒 ${esc(r.title)}</span>` : `<a href="#t-${esc(r.id)}">${esc(r.title)}</a>`)).join('')}</div></section>` : ''}
+        ${id.startsWith('w-') ? '' : `<p><a class="btn" href="#x-${id}">Làm bài tập chủ điểm này</a></p>`}
       </article>
       <nav class="toc" aria-label="Mục lục"><b>Mục lục</b>${T.sections.map((s, i) => `<a href="#t-${id}" data-sec="${i}">${esc(s.title.replace(/\*\*/g, ''))}</a>`).join('')}</nav>
     </div>`;
@@ -700,6 +824,31 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
   }
 
   function renderParts(pane, T, id) {
+    if (DEMO) {
+      const sampleQ = T.parts[0] ? countQ(T.parts[0].items) : 0;
+      const lockedHtml = (T.lockedParts || []).map((lp) => `<div class="part demo-locked" aria-disabled="true" title="Đăng nhập để mở khoá bài tập này">
+        <h3>${md(lp.title)}</h3>${lp.note ? `<p>${md(lp.note)}</p>` : ''}
+        <div class="meta"><span>${num(lp.n)} câu</span><span>🔒 Bản đầy đủ</span></div>
+        <div class="act"><span class="pill">Đã khoá</span></div>
+      </div>`).join('');
+      pane.innerHTML = `<div class="note-box tip demo-note"><span class="lab">Bản demo</span><p>Mở dùng thử <b>${num(sampleQ)}/${num(T.fullCount || sampleQ)} câu mẫu</b> (đủ trắc nghiệm ABCD, điền từ và tìm lỗi sai). Kết quả chấm trực tiếp và <b>không lưu tiến độ</b>.</p></div>
+        <div class="parts">${T.parts.map((p, i) => {
+          const qs = qsOf(p.items);
+          return `<div class="part"><h3>${md(p.title)}</h3>${p.note ? `<p>${md(p.note)}</p>` : ''}
+            <div class="meta"><span>${num(qs.length)} câu</span><span>dùng thử · không lưu</span></div>
+            <div class="act"><button class="btn" data-part="${i}">Bắt đầu</button></div></div>`;
+        }).join('')}${lockedHtml}</div>
+        <div class="demo-gate-box">
+          <p>Muốn mở khoá trọn bộ <b>${num(T.fullCount || sampleQ)} câu</b> và lưu tiến độ học tập trên mọi thiết bị?</p>
+          <button type="button" class="btn" id="btn-parts-login">Đăng nhập / Xin quyền học viên</button>
+        </div>`;
+      pane.querySelectorAll('[data-part]').forEach((b) => b.addEventListener('click', () => {
+        RUN = { id, mode: 'x', part: Number(b.dataset.part), page: 0, ans: {}, done: {} };
+        renderRun(pane, T); pane.scrollIntoView({ block: 'start' });
+      }));
+      document.getElementById('btn-parts-login').addEventListener('click', exitDemoToSignIn);
+      return;
+    }
     pane.innerHTML = `<div class="parts">${T.parts.map((p, i) => {
       const qs = qsOf(p.items); let a = 0; let ok = 0;
       for (const q of qs) if (q.id in P.r) { a++; if (P.r[q.id]) ok++; }
@@ -815,10 +964,11 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
     pane.innerHTML = `<div class="runner">
       <div class="run-bar">
         <button class="linkbtn" data-act="exit" aria-label="Thoát chế độ làm bài">✕</button>
-        <div class="run-t"><b>${esc(T.title)}</b><span>${md(U.title)} · trang ${RUN.page + 1}/${pages.length}</span></div>
+        <div class="run-t"><b>${esc(T.title)}</b><span>${md(U.title)} · trang ${RUN.page + 1}/${pages.length}${DEMO ? ' · Bản demo (không lưu)' : ''}</span></div>
         <span class="run-n" id="run-n">${done ? `${pok}/${pq.length} đúng` : `${nAns()}/${pq.length}`}</span>
         <span class="run-prog" aria-hidden="true"><i id="run-prog" style="width:${pct(done ? pq.length : nAns(), pq.length)}%"></i></span>
       </div>
+      ${DEMO && RUN.mode === 'f' && RUN.page === 0 && !done ? `<p class="meta">Bản demo mở ${num(all.length)}/${num(T.fullFocus || all.length)} câu trọng tâm của chủ điểm này (không lưu tiến độ).</p>` : ''}
       ${U.note && RUN.page === 0 && !done ? `<p class="meta">${md(U.note)}</p>` : ''}
       ${g ? `<div class="score"><span class="pill ok">Đúng ${ok}</span><span class="pill no">Sai ${g - ok}</span><span class="pill">Đã chấm ${g}/${all.length} câu của bài</span></div>` : ''}
       ${body}
@@ -854,10 +1004,12 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
     act('submit', () => {
       const miss = pq.filter((q) => !answered(q, RUN.ans[q.id])).length;
       RUN.done[RUN.page] = true;
-      const ch = {}; for (const q of pq) { P.r[q.id] = grade(q, RUN.ans[q.id]) ? 1 : 0; ch[q.id] = P.r[q.id]; }
-      save(ch);
+      if (!DEMO) {
+        const ch = {}; for (const q of pq) { P.r[q.id] = grade(q, RUN.ans[q.id]) ? 1 : 0; ch[q.id] = P.r[q.id]; }
+        save(ch);
+      }
       const k = pq.filter((q) => grade(q, RUN.ans[q.id])).length;
-      toast(`Đúng ${k}/${pq.length}${miss ? `, bỏ trống ${miss}` : ''}. Xem lời giải bên dưới từng câu.`);
+      toast(`Đúng ${k}/${pq.length}${miss ? `, bỏ trống ${miss}` : ''}${DEMO ? ' (Bản demo không lưu tiến độ)' : ''}. Xem lời giải bên dưới từng câu.`);
       rerender(true);
     });
     act('redo', () => { for (const q of pq) delete RUN.ans[q.id]; delete RUN.done[RUN.page]; rerender(true); });
@@ -878,8 +1030,10 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
       </ul>
       <p>Sau khi nộp, mỗi câu hiện đáp án đúng, giải thích, phân tích từng phương án sai và bản dịch tiếng Việt. Câu bỏ trống được tính là sai.</p>
       <h2>Tiến độ của bạn</h2>
-      ${CFG.secure ? '<p>Kết quả từng câu được lưu trong trình duyệt và tự đồng bộ lên máy chủ theo tài khoản Học viên của bạn, nên bạn đổi thiết bị vẫn giữ được tiến độ. Tài khoản Viewer chỉ xem lý thuyết, không lưu tiến độ.</p>' : '<p>Website không có tài khoản. Kết quả từng câu được lưu trong trình duyệt bạn đang dùng (bộ nhớ cục bộ). Nếu bạn xoá dữ liệu trình duyệt, dùng chế độ ẩn danh hoặc đổi thiết bị, tiến độ sẽ không còn.</p>'}
-      <div id="reset-area"><button class="btn quiet" data-act="ask-reset">Xoá toàn bộ tiến độ</button></div>` },
+      ${DEMO
+        ? '<p>Bạn đang xem <b>Bản demo</b>: kết quả chấm trực tiếp theo phiên đang mở và <b>không lưu</b> vào trình duyệt hay máy chủ. Khi tải lại trang hoặc thoát ra, dữ liệu làm thử tự động xoá.</p>'
+        : `${CFG.secure ? '<p>Kết quả từng câu được lưu trong trình duyệt và tự đồng bộ lên máy chủ theo tài khoản Học viên của bạn, nên bạn đổi thiết bị vẫn giữ được tiến độ. Tài khoản Viewer chỉ xem lý thuyết, không lưu tiến độ.</p>' : '<p>Website không có tài khoản. Kết quả từng câu được lưu trong trình duyệt bạn đang dùng (bộ nhớ cục bộ). Nếu bạn xoá dữ liệu trình duyệt, dùng chế độ ẩn danh hoặc đổi thiết bị, tiến độ sẽ không còn.</p>'}
+      <div id="reset-area"><button class="btn quiet" data-act="ask-reset">Xoá toàn bộ tiến độ</button></div>`}` },
     terms: { title: 'Điều khoản sử dụng', html: () => `
       <p>Hiệu lực từ ${DATE}. Website ${SITE} (gọi là "Website") do ${OWNER} biên soạn và vận hành. Khi truy cập Website, bạn đồng ý với các điều khoản dưới đây.</p>
       <h2>1. Dịch vụ</h2>
@@ -956,6 +1110,7 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
 
   // ---------- Đăng nhập, xin quyền (bản chính thức) ----------
   function vSignIn(msg) {
+    document.querySelectorAll('[data-nav]').forEach((a) => a.classList.remove('on'));
     main.innerHTML = `<div class="wrap"><section class="auth">
       <h1>${SITE}</h1>
       <p class="lead">Website học ngữ pháp tiếng Anh dành cho học viên được mời. Nhập email để nhận link đăng nhập. Không cần mật khẩu.</p>
@@ -968,12 +1123,20 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
         </details>
         <button class="btn" type="submit">Gửi link đăng nhập</button>
       </form>
+      <div class="auth-or" aria-hidden="true"><span>hoặc</span></div>
+      <button class="btn ghost auth-demo" type="button" id="btn-demo">Xem bản demo (không lưu tiến độ)</button>
+      <p class="muted auth-demo-hint">Xem trước lộ trình 88 chủ điểm và dùng thử 3 chủ điểm mẫu không cần đăng nhập.</p>
       <p class="muted">Nếu email chưa có quyền, hệ thống gửi yêu cầu tới quản trị viên. Bạn sẽ nhận email khi được duyệt.</p>
     </section></div>`;
+    document.getElementById('btn-demo').addEventListener('click', enterDemo);
     const f = document.getElementById('f-in');
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Đang gửi...';
+      if (!CFG.secure || !CFG.api) {
+        vSignIn('Bản xem thử cục bộ chưa kết nối máy chủ đăng nhập. Trên web chính thức, hệ thống sẽ gửi link đăng nhập hoặc yêu cầu duyệt tới email này.');
+        return;
+      }
+      const b = f.querySelector('button[type="submit"]'); b.disabled = true; b.textContent = 'Đang gửi...';
       const fd = new FormData(f);
       try {
         const r = await api('requestLogin', { email: fd.get('email'), name: fd.get('name') || '', note: fd.get('note') || '' });
@@ -1054,7 +1217,12 @@ body.focus .toast { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
     ['c-io', 'c-ne'].forEach((id) => { const el = document.getElementById(id); if (el) el.addEventListener('change', cfgChange); });
   }
 
+  if (new URLSearchParams(location.search).get('demo') === '1' && !AUTH) {
+    DEMO = true;
+    P = { r: {}, last: null };
+  }
   drawAcct();
+  drawDemoBar();
   if (CFG.secure && AUTH) {
     api('me').then((d) => { setAuth({ session: AUTH.session, user: d.user }); pullProgress(); }).catch(() => { /* ngoại tuyến hoặc hết hạn */ });
   }
